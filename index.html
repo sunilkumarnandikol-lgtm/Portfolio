@@ -2285,7 +2285,7 @@
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
                 Preview Document
               </button>
-              <button class="btn btn-secondary btn-sm" id="trigger-resume-upload">
+             <button class="btn btn-secondary btn-sm" id="trigger-resume-upload">
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
                 Upload / Replace PDF
               </button>
@@ -3017,59 +3017,34 @@
       }
     }
 
-    function initResumeHandler() {
-      const downloadBtns = document.querySelectorAll(".btn-download-resume");
-      const resumeInput = document.getElementById("resume-file-input");
-      const uploadBtn = document.getElementById("trigger-resume-upload");
-      const viewModalBtn = document.getElementById("btn-view-resume-modal");
+    
+function initResumeHandler() {
+  const downloadBtns = document.querySelectorAll(".btn-download-resume");
 
-      downloadBtns.forEach(btn => {
-        btn.addEventListener("click", e => {
-          e.preventDefault();
-          const custom = localStorage.getItem("user_custom_resume");
-          if (custom) {
-            const a = document.createElement("a");
-            a.href = custom;
-            a.download = "Sunil_Kumar_Nandikol_Resume.pdf";
-            a.click();
-            showToast("Downloading your custom resume...", "📄");
-          } else {
-            // Generate valid downloadable PDF document on the fly
-            generateDownloadableResume();
-          }
-        });
-      });
+  downloadBtns.forEach(btn => {
+    btn.addEventListener("click", function(e) {
+      e.preventDefault();
 
-      if (uploadBtn && resumeInput) {
-        uploadBtn.addEventListener("click", () => resumeInput.click());
-        resumeInput.addEventListener("change", e => {
-          const file = e.target.files[0];
-          if (!file) return;
-          const reader = new FileReader();
-          reader.onload = ev => {
-            try {
-              localStorage.setItem("user_custom_resume", ev.target.result);
-              showToast(`Attached custom resume '${file.name}'!`, "✓");
-            } catch (err) {
-              showToast("Resume attached for this session!", "✓");
-            }
-          };
-          reader.readAsDataURL(file);
-        });
-      }
+      const link = document.createElement("a");
+      link.href = "./resume.pdf";
+      link.download = "Sunil_Kumar_Nandikhol_Resume.pdf";
 
-      if (viewModalBtn) {
-        viewModalBtn.addEventListener("click", () => {
-          document.getElementById("resume-viewer-modal").classList.add("active");
-        });
-      }
-      const closeResume = document.getElementById("resume-modal-close");
-      if (closeResume) {
-        closeResume.addEventListener("click", () => {
-          document.getElementById("resume-viewer-modal").classList.remove("active");
-        });
-      }
-    }
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+    });
+  });
+
+  const viewModalBtn = document.getElementById("btn-view-resume-modal");
+
+  if (viewModalBtn) {
+    viewModalBtn.addEventListener("click", function() {
+      window.open("./resume.pdf", "_blank");
+    });
+  }
+}
+
+    
 
     function generateDownloadableResume() {
       const pdfData = `%PDF-1.4\n1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n2 0 obj\n<< /Type /Pages /Kids [3 0 R] /Count 1 >>\nendobj\n3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R >>\nendobj\n4 0 obj\n<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>\nendobj\n5 0 obj\n<< /Length 480 >>\nstream\nBT\n/F1 18 Tf\n50 790 Td\n(SUNIL KUMAR NANDIKOL) Tj\n/F1 10 Tf\n0 -20 Td\n(Computer Science Engineering Student | Aspiring Software Developer) Tj\n0 -15 Td\n(PES College of Engineering, Mandya | sunilkumarnandikhol@gmail.com) Tj\n0 -25 Td\n(CAREER OBJECTIVE: Seeking software engineering opportunities to build impactful digital solutions.) Tj\n0 -20 Td\n(TECHNICAL SKILLS: C, C++, Java, Python, HTML5, CSS3, JavaScript, Git, Linux, VS Code.) Tj\nET\nendstream\nendobj\nxref\n0 6\n0000000000 65535 f \n0000000009 00000 n \n0000000058 00000 n \n0000000115 00000 n \n0000000252 00000 n \n0000000333 00000 n \ntrailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n860\n%%EOF`;
